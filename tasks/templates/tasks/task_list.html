@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}All tasks{% endblock %}
+
+{% block content %}
+<h1>All tasks</h1>
+
+{% if tasks %}
+    <table class="task-table">
+        <thead>
+            <tr>
+                <th>Status</th>
+                <th>Title</th>
+                <th>Created</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for task in tasks %}
+                <tr class="{% if task.completed %}is-done{% endif %}">
+                    <td>
+                        <span class="badge {% if task.completed %}badge-done{% else %}badge-pending{% endif %}">
+                            {% if task.completed %}Completed{% else %}Pending{% endif %}
+                        </span>
+                    </td>
+                    <td><a href="{% url 'task_detail' task.pk %}">{{ task.title }}</a></td>
+                    <td>{{ task.created_at|date:"M j, Y H:i" }}</td>
+                    <td class="actions">
+                        <form method="post" action="{% url 'task_toggle' task.pk %}" class="inline">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-small">
+                                {% if task.completed %}Mark incomplete{% else %}Mark complete{% endif %}
+                            </button>
+                        </form>
+                        <a class="btn btn-small" href="{% url 'task_edit' task.pk %}">Edit</a>
+                        <a class="btn btn-small btn-danger" href="{% url 'task_delete' task.pk %}">Delete</a>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <div class="empty">
+        <p>There are no tasks yet.</p>
+        <a class="btn btn-primary" href="{% url 'task_create' %}">Create your first task</a>
+    </div>
+{% endif %}
+{% endblock %}

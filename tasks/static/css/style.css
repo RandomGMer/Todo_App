@@ -1,0 +1,169 @@
+/* ---------- Base layout ---------- */
+body {
+  font-family: system-ui, sans-serif;
+  max-width: 58rem;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  color: #182536;
+}
+nav {
+  display: flex;
+  gap: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #ccc;
+}
+main {
+  padding-top: 1rem;
+}
+a {
+  color: #1458a0;
+}
+
+/* ---------- Forms ---------- */
+input,
+select,
+textarea,
+button {
+  font: inherit;
+  padding: 0.5rem;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+input[type="text"],
+textarea {
+  width: 100%;
+  border: 1px solid #ccc;
+}
+label {
+  display: block;
+  margin-bottom: 0.3rem;
+}
+.field {
+  margin-bottom: 1rem;
+}
+.field-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.field-checkbox label {
+  margin-bottom: 0;
+}
+.errorlist,
+.error,
+.errors {
+  color: #a11b1b;
+  margin: 0.3rem 0 0;
+}
+button {
+  cursor: pointer;
+}
+
+/* ---------- Buttons and actions ---------- */
+.btn {
+  display: inline-block;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid #ccc;
+  background: #fff;
+  color: #182536;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn:hover {
+  background: #f0f3f7;
+}
+.btn-primary {
+  background: #1458a0;
+  border-color: #1458a0;
+  color: #fff;
+}
+.btn-primary:hover {
+  background: #0f467f;
+}
+.btn-danger {
+  background: #a11b1b;
+  border-color: #a11b1b;
+  color: #fff;
+}
+.btn-danger:hover {
+  background: #861616;
+}
+.btn-small {
+  padding: 0.2rem 0.5rem;
+  font-size: 0.9rem;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+td.actions {
+  margin-top: 0;
+}
+form.inline {
+  display: inline;
+  margin: 0;
+}
+
+/* ---------- Task list table ---------- */
+.task-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.task-table th,
+.task-table td {
+  padding: 0.6rem 0.5rem;
+  text-align: left;
+  border-bottom: 1px solid #ccc;
+  vertical-align: middle;
+}
+.task-table th {
+  font-weight: 600;
+}
+.task-table tr.is-done td a:not(.btn) {
+  text-decoration: line-through;
+  color: #666;
+}
+
+/* ---------- Status badges ---------- */
+.badge {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 1px solid currentColor;
+}
+.badge-done {
+  color: #1d6b35;
+}
+.badge-pending {
+  color: #8a5a00;
+}
+
+/* ---------- Text helpers ---------- */
+.muted {
+  color: #666;
+}
+
+/* ---------- Messages and empty state ---------- */
+.messages {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem;
+}
+.message {
+  padding: 0.6rem 0.8rem;
+  border-left: 4px solid #1458a0;
+  background: #eef4fb;
+  margin-bottom: 0.5rem;
+}
+.message.success {
+  border-left-color: #1d6b35;
+  background: #edf7f0;
+}
+.empty {
+  padding: 2rem 0;
+  text-align: center;
+}

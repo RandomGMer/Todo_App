@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}{% if is_edit %}Edit task{% else %}New task{% endif %}{% endblock %}
+
+{% block content %}
+<article class="card">
+    <h1>{% if is_edit %}Edit task{% else %}New task{% endif %}</h1>
+
+    <form method="post" novalidate>
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            <div class="errors">{{ form.non_field_errors }}</div>
+        {% endif %}
+
+        <div class="field">
+            <label for="{{ form.title.id_for_label }}">{{ form.title.label }}</label>
+            {{ form.title }}
+            {% for error in form.title.errors %}<p class="error">{{ error }}</p>{% endfor %}
+        </div>
+
+        <div class="field">
+            <label for="{{ form.description.id_for_label }}">{{ form.description.label }}</label>
+            {{ form.description }}
+            {% for error in form.description.errors %}<p class="error">{{ error }}</p>{% endfor %}
+        </div>
+
+        <div class="field field-checkbox">
+            {{ form.completed }}
+            <label for="{{ form.completed.id_for_label }}">{{ form.completed.label }}</label>
+            {% for error in form.completed.errors %}<p class="error">{{ error }}</p>{% endfor %}
+        </div>
+
+        <div class="actions">
+            <button type="submit" class="btn btn-primary">Save</button>
+            {% if is_edit %}
+                <a href="{% url 'task_detail' task.pk %}">Cancel</a>
+            {% else %}
+                <a href="{% url 'task_list' %}">Cancel</a>
+            {% endif %}
+        </div>
+    </form>
+</article>
+{% endblock %}

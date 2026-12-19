@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}{{ task.title }}{% endblock %}
+
+{% block content %}
+<article class="card">
+    <h1>{{ task.title }}</h1>
+    <p>
+        <span class="badge {% if task.completed %}badge-done{% else %}badge-pending{% endif %}">
+            {% if task.completed %}Completed{% else %}Pending{% endif %}
+        </span>
+        <span class="muted">Task #{{ task.pk }} &middot; created {{ task.created_at|date:"M j, Y H:i" }}</span>
+    </p>
+
+    <h2>Description</h2>
+    {% if task.description %}
+        <p class="description">{{ task.description|linebreaksbr }}</p>
+    {% else %}
+        <p class="muted">No description.</p>
+    {% endif %}
+
+    <div class="actions">
+        <form method="post" action="{% url 'task_toggle' task.pk %}" class="inline">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="detail">
+            <button type="submit" class="btn">
+                {% if task.completed %}Mark incomplete{% else %}Mark complete{% endif %}
+            </button>
+        </form>
+        <a class="btn" href="{% url 'task_edit' task.pk %}">Edit</a>
+        <a class="btn btn-danger" href="{% url 'task_delete' task.pk %}">Delete</a>
+        <a href="{% url 'task_list' %}">Back to list</a>
+    </div>
+</article>
+{% endblock %}
